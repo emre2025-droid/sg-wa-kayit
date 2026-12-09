@@ -23,7 +23,7 @@ window.fbAsyncInit=()=>{FB.init({appId:APP_ID,autoLogAppEvents:true,xfbml:false,
   b.disabled=!CONFIG_ID;o.textContent=CONFIG_ID?"Hazır.":"Adres sonunda ?config=... eksik.";};
 b.onclick=()=>FB.login(r=>yaz(r.authResponse&&r.authResponse.code?"Giriş tamam (kod alındı).":"Giriş iptal/başarısız."),
   {config_id:CONFIG_ID,response_type:"code",override_default_response_type:true,
-   extras:{setup:{},featureType:"whatsapp_business_app_onboarding",sessionInfoVersion:"3"}});
+   extras:{setup:{},featureType:"whatsapp_business_app_onboarding",sessionInfoVersion:"4"}});
 </script>
 <script async defer crossorigin="anonymous" src="https://connect.facebook.net/tr_TR/sdk.js"></script>
 </body></html>
