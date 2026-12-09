@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sirke Günlüğüm WhatsApp Bağlantısı</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;background:#fff;color:#222}
+button{background:#1877f2;color:#fff;border:0;border-radius:6px;padding:14px 22px;font-size:17px;cursor:pointer}
+pre{background:#f4f4f4;padding:12px;border-radius:6px;white-space:pre-wrap;word-break:break-all}
+</style></head><body>
+<h2>Sirke Günlüğüm — WhatsApp Business uygulamasını API'ye bağla</h2>
+<p>Butona basın, Facebook ile giriş yapın, <b>"Mevcut WhatsApp Business uygulamasını bağla"</b> seçeneğini seçin ve telefondaki WhatsApp Business'ta çıkan QR'ı okutun. Telefondaki WhatsApp çalışmaya devam eder.</p>
+<button id="b" disabled>Facebook ile bağla</button>
+<h3>Sonuç</h3><pre id="o">Bekleniyor…</pre>
+<script>
+const APP_ID="1443771004519866";
+const CONFIG_ID=new URLSearchParams(location.search).get("config")||"";
+const o=document.getElementById("o"),b=document.getElementById("b");
+const yaz=x=>{o.textContent+="\n"+(typeof x==="string"?x:JSON.stringify(x,null,1))};
+window.addEventListener("message",e=>{
+  if(!/facebook\.com$/.test(new URL(e.origin).hostname))return;
+  try{const d=JSON.parse(e.data);if(d.type==="WA_EMBEDDED_SIGNUP")yaz({olay:d.event,veri:d.data});}catch(_){}
+});
+window.fbAsyncInit=()=>{FB.init({appId:APP_ID,autoLogAppEvents:true,xfbml:false,version:"v26.0"});
+  b.disabled=!CONFIG_ID;o.textContent=CONFIG_ID?"Hazır.":"Adres sonunda ?config=... eksik.";};
+b.onclick=()=>FB.login(r=>yaz(r.authResponse&&r.authResponse.code?"Giriş tamam (kod alındı).":"Giriş iptal/başarısız."),
+  {config_id:CONFIG_ID,response_type:"code",override_default_response_type:true,
+   extras:{setup:{},featureType:"whatsapp_business_app_onboarding",sessionInfoVersion:"3"}});
+</script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/tr_TR/sdk.js"></script>
+</body></html>
